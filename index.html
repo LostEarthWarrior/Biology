@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="title">Интерактивный Гайд: Абсорбция и Зәрдің Түзілуі (10 класс)</title>
+    <style>
+        :root {
+            --color-primary: #000033; /* Темно-синий (почти черный) */
+            --color-secondary: #ffffff; /* Белый */
+            --color-accent: #40e0d0; /* Бирюзовый */
+            --color-light-bg: #f4f4f9;
+            --color-shadow: rgba(0, 0, 0, 0.15);
+            --font-main: 'Arial', sans-serif;
+        }
+
+        /* Общие стили и сброс */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--color-primary);
+            background-color: var(--color-secondary);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header.page-header {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            padding: 20px 0;
+            box-shadow: 0 5px 10px var(--color-shadow);
+        }
+
+        header.page-header h1 {
+            font-size: clamp(1.8em, 4vw, 2.8em); /* Адаптивный размер */
+            margin-bottom: 5px;
+            border-left: 6px solid var(--color-accent);
+            padding-left: 15px;
+            line-height: 1.2;
+        }
+
+        header.page-header p {
+            font-size: clamp(0.9em, 2vw, 1.1em);
+            opacity: 0.8;
+            padding-left: 21px;
+        }
+
+        /* Navigation */
+        nav.main-nav {
+            background-color: var(--color-light-bg);
+            border-bottom: 2px solid var(--color-accent);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .nav-list a {
+            text-decoration: none;
+            color: var(--color-primary);
+            padding: 8px 15px;
+            display: block;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .nav-list a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            justify-content: flex-end;
+            margin-top: -10px;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: 2px solid var(--color-accent);
+            color: var(--color-secondary);
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1;
+        }
+        .lang-switcher button:first-child { color: var(--color-secondary); }
+
+        .lang-switcher button:hover, .lang-switcher button.active {
+            background-color: var(--color-accent);
+            color: var(--color-primary) !important;
+        }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            padding: 30px 0;
+            background-color: var(--color-secondary);
+        }
+
+        /* Sections and Articles */
+        section.guide-section {
+            background-color: var(--color-secondary);
+            padding: 30px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed var(--color-light-bg);
+        }
+
+        section.guide-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: var(--color-primary);
+            border-bottom: 4px solid var(--color-accent);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .article-block {
+            padding: 20px;
+            background-color: var(--color-light-bg);
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .article-block h3 {
+            color: var(--color-primary);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+            border-left: 4px solid var(--color-accent);
+            padding-left: 10px;
+        }
+
+        /* Карточки для этапов */
+        .stage-card {
+            background-color: var(--color-secondary);
+            border: 1px solid var(--color-light-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px var(--color-shadow);
+            transition: transform 0.3s;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--color-accent);
+        }
+
+        .card-header {
+            font-size: 1.7em;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .highlight {
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        /* Aside (Важные моменты) */
+        aside.important-notes {
+            background-color: rgba(64, 224, 208, 0.1); /* Прозрачный бирюзовый */
+            border-left: 5px solid var(--color-accent);
+            padding: 25px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+
+        .note-title {
+            color: var(--color-primary);
+            font-size: 1.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .note-list li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+            list-style: disc;
+            margin-left: 20px;
+        }
+        
+        /* Практический блок */
+        .practice-task {
+            background-color: var(--color-secondary);
+            border: 2px solid var(--color-light-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px var(--color-shadow);
+        }
+
+        .task-prompt {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+            font-size: 1.1em;
+        }
+
+        .task-input {
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .check-btn {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+            margin-top: 5px;
+        }
+
+        .check-btn:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        .task-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .result-correct {
+            color: green;
+        }
+
+        .result-incorrect {
+            color: red;
+        }
+
+        /* Footer */
+        footer.page-footer {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            text-align: center;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+
+        /* PDF/Print Button */
+        .pdf-print-btn {
+            display: block;
+            width: 280px;
+            margin: 30px auto;
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px var(--color-shadow);
+            transition: opacity 0.3s;
+        }
+
+        .pdf-print-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Медиа-запросы для мобильных устройств и печати */
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+            }
+            .nav-list a {
+                border-bottom: 1px solid #ddd;
+            }
+            .container {
+                width: 95%;
+            }
+            .task-input {
+                width: 60%;
+            }
+            .check-btn {
+                width: 35%;
+            }
+            .lang-switcher {
+                padding: 10px 10px 0 0;
+            }
+            header.page-header h1 {
+                font-size: 2em;
+            }
+            header.page-header p {
+                padding-left: 15px;
+            }
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+
+        @media print {
+            nav.main-nav, .pdf-print-btn, .lang-switcher, .task-input, .check-btn, .task-result, footer {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .guide-section {
+                page-break-before: always;
+            }
+            .article-block, .stage-card, .important-notes {
+                box-shadow: none;
+                background-color: white !important;
+                border: 1px solid #ccc;
+                padding: 15px;
+            }
+            .important-notes {
+                border-left: 5px solid #40e0d0 !important;
+            }
+            .card-header, .highlight {
+                color: #000033 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="container">
+            <div class="lang-switcher">
+                <button onclick="setLanguage('kk')" id="lang-kk">🇰🇿 Қазақша</button>
+                <button onclick="setLanguage('ru')" id="lang-ru" class="active">🇷🇺 Русский</button>
+            </div>
+            <h1 data-key="header-title">Абсорбция, Реабсорбция и Зәрдің Түзілуі</h1>
+            <p data-key="header-subtitle">Биология 10 класс: Как почки очищают нашу кровь</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#intro" data-key="nav-intro">Введение</a></li>
+                <li><a href="#explanation" data-key="nav-explanation">Этапы</a></li>
+                <li><a href="#examples" data-key="nav-examples">Примеры</a></li>
+                <li><a href="#practice" data-key="nav-practice">Практика</a></li>
+                <li><a href="#important" data-key="nav-important">Гормоны</a></li>
+                <li><a href="#summary" data-key="nav-summary">Резюме</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+
+            <section id="intro" class="guide-section">
+                <h2 class="section-title" data-key="intro-title">1. Введение: Зачем Нужны Почки?</h2>
+                <article class="article-block">
+                    <h3 data-key="intro-h3">Главный Фильтр Организма</h3>
+                    <p data-key="intro-p1">Почки являются центральным органом <span class="highlight">выделительной системы</span>. Их основная задача — поддержание гомеостаза, то есть постоянства внутренней среды организма, путем удаления продуктов метаболизма (мочевина, избыток солей) и регулирования водного баланса.</p>
+                    <p data-key="intro-p2">Процесс образования мочи (зәрдің түзілуі) происходит в миллионах микроскопических структур — <span class="highlight">нефронах</span>. Он состоит из трех последовательных и критически важных этапов: **Фильтрация, Реабсорбция и Секреция.**</p>
+                    <p data-key="intro-p3">Нефрон — это настоящая фабрика по переработке крови. Нам нужно понять, как он работает, чтобы оценить важность почек.</p>
+                </article>
+                
+
+[Image of a nephron structure with labels]
+
+            </section>
+
+            <section id="explanation" class="guide-section">
+                <h2 class="section-title" data-key="explanation-title">2. Основные Этапы Образования Мочи</h2>
+                
+                <article class="stage-card">
+                    <h3 class="card-header" data-key="h3-f">I. Гломерулярная Фильтрация (Фильтрация)</h3>
+                    <p data-key="p-f1"><strong>Где происходит:</strong> В <span class="highlight">почечном тельце</span>, которое состоит из гломерулы (капиллярного клубочка) и капсулы Шумлянского-Боумена.</p>
+                    <p data-key="p-f2"><strong>Что происходит:</strong> Кровь под высоким давлением проталкивается через стенки капилляров гломерулы. При этом вода, мелкие молекулы (глюкоза, аминокислоты, соли, мочевина) проходят, образуя <span class="highlight">первичную мочу</span>.</p>
+                    <p data-key="p-f3"><strong>Что НЕ проходит:</strong> Крупные белки и клетки крови (эритроциты, лейкоциты). Если они обнаружены в моче, это признак патологии.</p>
+                    <p data-key="p-f4"><strong>Объем:</strong> Ежедневно образуется около <span class="highlight">150–180 литров</span> первичной мочи!</p>
+                </article>
+
+                <article class="stage-card">
+                    <h3 class="card-header" data-key="h3-r">II. Канальцевая Реабсорбция (Обратное Всасывание)</h3>
+                    <p data-key="p-r1"><strong>Где происходит:</strong> В извитых канальцах и петле Генле.</p>
+                    <p data-key="p-r2"><strong>Что происходит:</strong> Это процесс возвращения полезных веществ из первичной мочи обратно в кровь. Это критический этап: организм должен сохранить то, что ему нужно, и избавиться только от лишнего.</p>
+                    <p data-key="p-r3"><strong>Что возвращается:</strong> Практически <span class="highlight">100% глюкозы и аминокислот</span>, большая часть воды (до 99%) и необходимое количество солей. Реабсорбция может быть как активной (с затратой энергии, например, для глюкозы), так и пассивной (осмос воды).</p>
+                    <p data-key="p-r4"><strong>Итог:</strong> Объем первичной мочи сокращается в 100–120 раз.</p>
+                </article>
+
+                <article class="stage-card">
+                    <h3 class="card-header" data-key="h3-s">III. Канальцевая Секреция (Выделение)</h3>
+                    <p data-key="p-s1"><strong>Где происходит:</strong> В основном, в дистальных извитых канальцах и собирательных трубках.</p>
+                    <p data-key="p-s2"><strong>Что происходит:</strong> Это активный процесс, при котором некоторые вещества (в том числе вредные) переносятся из крови, окружающей канальцы, непосредственно в почечный каналец.</p>
+                    <p data-key="p-s3"><strong>Что выделяется:</strong> Ионы водорода (<span class="highlight">H+</span>, для регуляции pH крови), ионы калия (<span class="highlight">K+</span>), аммиак, а также некоторые лекарства и токсины, которые не успели полностью отфильтроваться.</p>
+                    <p data-key="p-s4"><strong>Итог:</strong> Образуется <span class="highlight">вторичная (конечная) моча</span>, которая выводится из организма (около 1.5–2 литров в сутки).</p>
+                </article>
+                
+
+[Image of the three stages of urine formation (filtration, reabsorption, secretion) in the nephron]
+
+            </section>
+
+            <section id="examples" class="guide-section">
+                <h2 class="section-title" data-key="examples-title">3. Примеры и Сравнение</h2>
+                
+                <article class="article-block">
+                    <h3 data-key="ex1-h3">Сравнение Первичной и Вторичной Мочи</h3>
+                    <p data-key="ex1-p1">Представьте, что почка — это завод по производству чистой воды.</p>
+                    <ul>
+                        <li data-key="ex1-li1"><strong>Первичная моча:</strong> Это <span class="highlight">"сырой продукт"</span> после первой фильтрации. Она почти идентична плазме крови, но без крупных белков. Содержит много воды, глюкозу, соли.</li>
+                        <li data-key="ex1-li2"><strong>Вторичная моча:</strong> Это <span class="highlight">"готовый продукт"</span>, прошедший очистку. Она очень концентрирована, содержит много мочевины и креатинина, а также избыточные соли. **Глюкоза в ней отсутствует** (если человек здоров!).</li>
+                    </ul>
+                </article>
+
+                <article class="article-block">
+                    <h3 data-key="ex2-h3">Пример Реабсорбции Глюкозы</h3>
+                    <p data-key="ex2-p1">Вся глюкоза, попавшая в первичную мочу (примерно 180 г в день), полностью реабсорбируется обратно в кровь. Это активный процесс, требующий энергии.</p>
+                    <p data-key="ex2-p2"><strong>Что будет, если...</strong> У больного сахарным диабетом концентрация глюкозы в крови слишком высока. Механизм реабсорбции в почках может не справиться (достигнет своего "почечного порога"). В результате, глюкоза начинает появляться во вторичной моче, что является одним из главных симптомов заболевания.</p>
+                </article>
+            </section>
+
+            <section id="practice" class="guide-section">
+                <h2 class="section-title" data-key="practice-title">4. Практические Задания (Самопроверка)</h2>
+                <p data-key="practice-p-intro">Ответьте на вопросы, чтобы проверить свои знания. Ответы вводите в виде **одного слова** или **числа**, где это применимо.</p>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-1-q">1. Как называется структурно-функциональная единица почки?</div>
+                    <input type="text" class="task-input" id="task-1-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(1, 'нефрон')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-1-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-2-q">2. Какой процент воды, отфильтрованной в гломеруле, реабсорбируется обратно в кровь (в среднем, округлите)?</div>
+                    <input type="number" class="task-input" id="task-2-input" placeholder="Введите число">
+                    <button class="check-btn" onclick="checkNumberAnswer(2, 99)" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-2-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-3-q">3. Какое полезное вещество должно полностью реабсорбироваться в норме, но может появиться в моче при диабете?</div>
+                    <input type="text" class="task-input" id="task-3-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(3, 'глюкоза')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-3-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-4-q">4. В каком процессе (фильтрация/реабсорбция/секреция) удаляется избыток ионов H+ для регуляции pH крови?</div>
+                    <input type="text" class="task-input" id="task-4-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(4, 'секреция')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-4-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-5-q">5. В каком отделе нефрона образуется первичная моча? (Назовите капсулу).</div>
+                    <input type="text" class="task-input" id="task-5-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(5, 'боумена')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-5-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-6-q">6. Что из перечисленного **НЕ** должно попадать в первичную мочу: вода, мочевина, белки, глюкоза?</div>
+                    <input type="text" class="task-input" id="task-6-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(6, 'белки')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-6-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-7-q">7. Какая структура нефрона отвечает за создание гипертонической среды в мозговом веществе почки? (Назовите петлю).</div>
+                    <input type="text" class="task-input" id="task-7-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(7, 'генле')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-7-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-8-q">8. Какой гормон, вырабатываемый гипофизом, увеличивает проницаемость дистальных канальцев для воды, усиливая реабсорбцию? (Аббревиатура из трех букв).</div>
+                    <input type="text" class="task-input" id="task-8-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(8, 'адг')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-8-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-9-q">9. В каком процессе происходит удаление веществ из околоканальцевой сети капилляров в каналец?</div>
+                    <input type="text" class="task-input" id="task-9-input" placeholder="Введите ответ">
+                    <button class="check-btn" onclick="checkTextAnswer(9, 'секреция')" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-9-result"></div>
+                </article>
+
+                <article class="practice-task">
+                    <div class="task-prompt" data-key="task-10-q">10. Сколько литров вторичной (конечной) мочи в среднем образуется в сутки? (Введите только число, в литрах).</div>
+                    <input type="number" class="task-input" id="task-10-input" placeholder="Введите число">
+                    <button class="check-btn" onclick="checkNumberAnswer(10, 1.5)" data-key="check-btn">Проверить</button>
+                    <div class="task-result" id="task-10-result"></div>
+                </article>
+            </section>
+
+            <section id="important" class="guide-section">
+                <aside class="important-notes">
+                    <h2 class="note-title" data-key="important-title">✔ Важные Моменты: Гормональная Регуляция</h2>
+                    <ul class="note-list">
+                        <li data-key="note-1"><strong>АДГ (Антидиуретический гормон, Вазопрессин):</strong> Вырабатывается гипофизом. Увеличивает <span class="highlight">реабсорбцию воды</span> в дистальных канальцах. Чем больше АДГ, тем меньше объем мочи и тем она концентрированнее.</li>
+                        <li data-key="note-2"><strong>Альдостерон:</strong> Гормон надпочечников. Усиливает <span class="highlight">реабсорбцию ионов Na+</span> и воды, а также стимулирует секрецию K+. Играет ключевую роль в регуляции артериального давления и объема крови.</li>
+                        <li data-key="note-3"><strong>Баланс pH:</strong> Почки, наряду с легкими, являются главным регулятором кислотно-щелочного баланса. Они регулируют pH крови, активно секретируя ионы <span class="highlight">H+</span> (кислота) или реабсорбируя ионы <span class="highlight">HCO3-</span> (бикарбонат).</li>
+                        <li data-key="note-4"><strong>Вся глюкоза — обратно:</strong> В норме, даже при высоком уровне фильтрации (180 л), вся глюкоза возвращается. Непоявление глюкозы в моче — признак здоровья почек и нормального уровня сахара.</li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section id="summary" class="guide-section">
+                <h2 class="section-title" data-key="summary-title">5. Резюме: Три Шага К Чистоте</h2>
+                <article class="article-block">
+                    <p data-key="summary-p1"><strong>Помните:</strong> Здоровье организма зависит от правильной работы нефрона, где кровь проходит три этапа очистки: </p>
+                    <ol>
+                        <li data-key="summary-li1"><span class="highlight">Фильтрация (Фильтр)</span>: Создание первичной мочи (180 л).</li>
+                        <li data-key="summary-li2"><span class="highlight">Реабсорбция (Возврат)</span>: Возвращение 99% воды, глюкозы и солей.</li>
+                        <li data-key="summary-li3"><span class="highlight">Секреция (Удаление)</span>: Активное добавление в мочу H+, лекарств и токсинов.</li>
+                    </ol>
+                    <p data-key="summary-p2">Правильное понимание этих этапов критически важно для изучения выделительной системы и гомеостаза.</p>
+                </article>
+
+                <button class="pdf-print-btn" onclick="window.print()" data-key="pdf-btn">
+                    &#128424; Скачать PDF (Напечатать Гайд)
+                </button>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="page-footer">
+        <div class="container">
+            <p data-key="footer-text">Интерактивный учебный гайд по Биологии, 10 класс | Тема: Абсорбция и Зәрдің Түзілуі.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========================================================================
+        // 1. Система Переключения Языков
+        // ========================================================================
+
+        const translations = {
+            'ru': {
+                'title': 'Интерактивный Гайд: Абсорбция и Зәрдің Түзілуі (10 класс)',
+                'header-title': 'Абсорбция, Реабсорбция и Зәрдің Түзілуі',
+                'header-subtitle': 'Биология 10 класс: Как почки очищают нашу кровь',
+                'nav-intro': 'Введение',
+                'nav-explanation': 'Этапы',
+                'nav-examples': 'Примеры',
+                'nav-practice': 'Практика',
+                'nav-important': 'Гормоны',
+                'nav-summary': 'Резюме',
+
+                'intro-title': '1. Введение: Зачем Нужны Почки?',
+                'intro-h3': 'Главный Фильтр Организма',
+                'intro-p1': 'Почки являются центральным органом <span class="highlight">выделительной системы</span>. Их основная задача — поддержание гомеостаза, то есть постоянства внутренней среды организма, путем удаления продуктов метаболизма (мочевина, избыток солей) и регулирования водного баланса.',
+                'intro-p2': 'Процесс образования мочи (зәрдің түзілуі) происходит в миллионах микроскопических структур — <span class="highlight">нефронах</span>. Он состоит из трех последовательных и критически важных этапов: **Фильтрация, Реабсорбция и Секреция.**',
+                'intro-p3': 'Нефрон — это настоящая фабрика по переработке крови. Нам нужно понять, как он работает, чтобы оценить важность почек.',
+
+                'explanation-title': '2. Основные Этапы Образования Мочи',
+                
+                'h3-f': 'I. Гломерулярная Фильтрация (Фильтрация)',
+                'p-f1': '<strong>Где происходит:</strong> В <span class="highlight">почечном тельце</span>, которое состоит из гломерулы (капиллярного клубочка) и капсулы Шумлянского-Боумена.',
+                'p-f2': '<strong>Что происходит:</strong> Кровь под высоким давлением проталкивается через стенки капилляров гломерулы. При этом вода, мелкие молекулы (глюкоза, аминокислоты, соли, мочевина) проходят, образуя <span class="highlight">первичную мочу</span>.',
+                'p-f3': '<strong>Что НЕ проходит:</strong> Крупные белки и клетки крови (эритроциты, лейкоциты). Если они обнаружены в моче, это признак патологии.',
+                'p-f4': '<strong>Объем:</strong> Ежедневно образуется около <span class="highlight">150–180 литров</span> первичной мочи!',
+
+                'h3-r': 'II. Канальцевая Реабсорбция (Обратное Всасывание)',
+                'p-r1': '<strong>Где происходит:</strong> В извитых канальцах и петле Генле.',
+                'p-r2': '<strong>Что происходит:</strong> Это процесс возвращения полезных веществ из первичной мочи обратно в кровь. Это критический этап: организм должен сохранить то, что ему нужно, и избавиться только от лишнего.',
+                'p-r3': '<strong>Что возвращается:</strong> Практически <span class="highlight">100% глюкозы и аминокислот</span>, большая часть воды (до 99%) и необходимое количество солей. Реабсорбция может быть как активной (с затратой энергии, например, для глюкозы), так и пассивной (осмос воды).',
+                'p-r4': '<strong>Итог:</strong> Объем первичной мочи сокращается в 100–120 раз.',
+
+                'h3-s': 'III. Канальцевая Секреция (Выделение)',
+                'p-s1': '<strong>Где происходит:</strong> В основном, в дистальных извитых канальцах и собирательных трубках.',
+                'p-s2': '<strong>Что происходит:</strong> Это активный процесс, при котором некоторые вещества (в том числе вредные) переносятся из крови, окружающей канальцы, непосредственно в почечный каналец.',
+                'p-s3': '<strong>Что выделяется:</strong> Ионы водорода (<span class="highlight">H+</span>, для регуляции pH крови), ионы калия (<span class="highlight">K+</span>), аммиак, а также некоторые лекарства и токсины, которые не успели полностью отфильтроваться.',
+                'p-s4': '<strong>Итог:</strong> Образуется <span class="highlight">вторичная (конечная) моча</span>, которая выводится из организма (около 1.5–2 литров в сутки).',
+
+                'examples-title': '3. Примеры и Сравнение',
+                'ex1-h3': 'Сравнение Первичной и Вторичной Мочи',
+                'ex1-p1': 'Представьте, что почка — это завод по производству чистой воды.',
+                'ex1-li1': '<strong>Первичная моча:</strong> Это <span class="highlight">"сырой продукт"</span> после первой фильтрации. Она почти идентична плазме крови, но без крупных белков. Содержит много воды, глюкозу, соли.',
+                'ex1-li2': '<strong>Вторичная моча:</strong> Это <span class="highlight">"готовый продукт"</span>, прошедший очистку. Она очень концентрирована, содержит много мочевины и креатинина, а также избыточные соли. **Глюкоза в ней отсутствует** (если человек здоров!).',
+                
+                'ex2-h3': 'Пример Реабсорбции Глюкозы',
+                'ex2-p1': 'Вся глюкоза, попавшая в первичную мочу (примерно 180 г в день), полностью реабсорбируется обратно в кровь. Это активный процесс, требующий энергии.',
+                'ex2-p2': '<strong>Что будет, если...</strong> У больного сахарным диабетом концентрация глюкозы в крови слишком высока. Механизм реабсорбции в почках может не справиться (достигнет своего "почечного порога"). В результате, глюкоза начинает появляться во вторичной моче, что является одним из главных симптомов заболевания.',
+
+                'practice-title': '4. Практические Задания (Самопроверка)',
+                'practice-p-intro': 'Ответьте на вопросы, чтобы проверить свои знания. Ответы вводите в виде **одного слова** или **числа**, где это применимо.',
+                'task-1-q': '1. Как называется структурно-функциональная единица почки?',
+                'task-2-q': '2. Какой процент воды, отфильтрованной в гломеруле, реабсорбируется обратно в кровь (в среднем, округлите)?',
+                'task-3-q': '3. Какое полезное вещество должно полностью реабсорбироваться в норме, но может появиться в моче при диабете?',
+                'task-4-q': '4. В каком процессе (фильтрация/реабсорбция/секреция) удаляется избыток ионов H+ для регуляции pH крови?',
+                'task-5-q': '5. В каком отделе нефрона образуется первичная моча? (Назовите капсулу).',
+                'task-6-q': '6. Что из перечисленного **НЕ** должно попадать в первичную мочу: вода, мочевина, белки, глюкоза?',
+                'task-7-q': '7. Какая структура нефрона отвечает за создание гипертонической среды в мозговом веществе почки? (Назовите петлю).',
+                'task-8-q': '8. Какой гормон, вырабатываемый гипофизом, увеличивает проницаемость дистальных канальцев для воды, усиливая реабсорбцию? (Аббревиатура из трех букв).',
+                'task-9-q': '9. В каком процессе происходит удаление веществ из околоканальцевой сети капилляров в каналец?',
+                'task-10-q': '10. Сколько литров вторичной (конечной) мочи в среднем образуется в сутки? (Введите только число, в литрах).',
+                'check-btn': 'Проверить',
+                'result-correct': '✅ Верно!',
+                'result-incorrect': '❌ Неверно. Попробуйте еще раз. (Ожидается: ',
+
+                'important-title': '✔ Важные Моменты: Гормональная Регуляция',
+                'note-1': '<strong>АДГ (Антидиуретический гормон, Вазопрессин):</strong> Вырабатывается гипофизом. Увеличивает <span class="highlight">реабсорбцию воды</span> в дистальных канальцах. Чем больше АДГ, тем меньше объем мочи и тем она концентрированнее.',
+                'note-2': '<strong>Альдостерон:</strong> Гормон надпочечников. Усиливает <span class="highlight">реабсорбцию ионов Na+</span> и воды, а также стимулирует секрецию K+. Играет ключевую роль в регуляции артериального давления и объема крови.',
+                'note-3': '<strong>Баланс pH:</strong> Почки, наряду с легкими, являются главным регулятором кислотно-щелочного баланса. Они регулируют pH крови, активно секретируя ионы <span class="highlight">H+</span> (кислота) или реабсорбируя ионы <span class="highlight">HCO3-</span> (бикарбонат).',
+                'note-4': '<strong>Вся глюкоза — обратно:</strong> В норме, даже при высоком уровне фильтрации (180 л), вся глюкоза возвращается. Непоявление глюкозы в моче — признак здоровья почек и нормального уровня сахара.',
+
+                'summary-title': '5. Резюме: Три Шага К Чистоте',
+                'summary-p1': '<strong>Помните:</strong> Здоровье организма зависит от правильной работы нефрона, где кровь проходит три этапа очистки: ',
+                'summary-li1': '<span class="highlight">Фильтрация (Фильтр)</span>: Создание первичной мочи (180 л).',
+                'summary-li2': '<span class="highlight">Реабсорбция (Возврат)</span>: Возвращение 99% воды, глюкозы и солей.',
+                'summary-li3': '<span class="highlight">Секреция (Удаление)</span>: Активное добавление в мочу H+, лекарств и токсинов.',
+                'summary-p2': 'Правильное понимание этих этапов критически важно для изучения выделительной системы и гомеостаза.',
+                'pdf-btn': '&#128424; Скачать PDF (Напечатать Гайд)',
+                'footer-text': 'Интерактивный учебный гайд по Биологии, 10 класс | Тема: Абсорбция и Зәрдің Түзілуі.',
+            },
+            'kk': {
+                'title': 'Интерактивті Нұсқаулық: Абсорбция және Зәрдің Түзілуі (10 сынып)',
+                'header-title': 'Абсорбция, Реабсорбция және Зәрдің Түзілуі',
+                'header-subtitle': 'Биология 10 сынып: Бүйректер қанымызды қалай тазартады',
+                'nav-intro': 'Кіріспе',
+                'nav-explanation': 'Кезеңдер',
+                'nav-examples': 'Мысалдар',
+                'nav-practice': 'Тәжірибе',
+                'nav-important': 'Гормондар',
+                'nav-summary': 'Қорытынды',
+
+                'intro-title': '1. Кіріспе: Бүйректер Не Үшін Қажет?',
+                'intro-h3': 'Ағзаның Басты Сүзгісі',
+                'intro-p1': 'Бүйректер <span class="highlight">шығару жүйесінің</span> орталық мүшесі болып табылады. Олардың негізгі міндеті — метаболизм өнімдерін (несепнәр, артық тұздар) шығару және су теңгерімін реттеу арқылы гомеостазды, яғни ағзаның ішкі ортасының тұрақтылығын сақтау.',
+                'intro-p2': 'Зәрдің түзілу процесі (зәрдің түзілуі) миллиондаған микроскопиялық құрылымдарда — <span class="highlight">нефрондарда</span> жүреді. Ол үш дәйекті және маңызды кезеңнен тұрады: **Сүзілу (Фильтрация), Кері Сіңірілу (Реабсорбция) және Секреция.**',
+                'intro-p3': 'Нефрон — бұл қанды қайта өңдейтін нағыз фабрика. Оның жұмысын түсіну бүйректің маңыздылығын бағалау үшін қажет.',
+
+                'explanation-title': '2. Зәр Түзілуінің Негізгі Кезеңдері',
+                
+                'h3-f': 'I. Шумақтық Сүзілу (Фильтрация)',
+                'p-f1': '<strong>Қай жерде жүреді:</strong> Шумақтан (капиллярлық түйіншек) және Шумлянский-Боумен капсуласынан тұратын <span class="highlight">бүйрек денесінде</span>.',
+                'p-f2': '<strong>Не болады:</strong> Қан жоғары қысыммен шумақ капиллярларының қабырғалары арқылы өтеді. Бұл кезде су, ұсақ молекулалар (глюкоза, аминқышқылдары, тұздар, несепнәр) өтіп, <span class="highlight">алғашқы зәрді</span> түзеді.',
+                'p-f3': '<strong>Не ӨТПЕЙДІ:</strong> Ірі ақуыздар мен қан жасушалары (эритроциттер, лейкоциттер). Егер олар зәрден табылса, бұл патологияның белгісі.',
+                'p-f4': '<strong>Көлемі:</strong> Күн сайын шамамен <span class="highlight">150–180 литр</span> алғашқы зәр түзіледі!',
+
+                'h3-r': 'II. Өткізгіш Түтікшелік Кері Сіңірілу (Реабсорбция)',
+                'p-r1': '<strong>Қай жерде жүреді:</strong> Иректелген өзекшелерде және Генле ілмегінде.',
+                'p-r2': '<strong>Не болады:</strong> Бұл — алғашқы зәрдегі пайдалы заттардың қанға кері оралу процесі. Бұл маңызды кезең: ағза өзіне қажеттісін сақтап, тек артығынан құтылуы керек.',
+                'p-r3': '<strong>Не оралады:</strong> Іс жүзінде <span class="highlight">глюкоза мен аминқышқылдарының 100%-ы</span>, судың басым бөлігі (99%-ға дейін) және қажетті тұздар мөлшері. Реабсорбция белсенді (энергия жұмсау арқылы, мысалы, глюкоза үшін) немесе пассивті (судың осмосы) болуы мүмкін.',
+                'p-r4': '<strong>Нәтиже:</strong> Алғашқы зәрдің көлемі 100–120 есе қысқарады.',
+
+                'h3-s': 'III. Өткізгіш Түтікшелік Секреция (Бөліп Шығару)',
+                'p-s1': '<strong>Қай жерде жүреді:</strong> Негізінен, дистальды иректелген өзекшелерде және жинау түтікшелерінде.',
+                'p-s2': '<strong>Не болады:</strong> Бұл — белсенді процесс, онда кейбір заттар (соның ішінде зиянды) өзекшелерді қоршаған қаннан тікелей бүйрек өзекшесіне тасымалданады.',
+                'p-s3': '<strong>Не бөлінеді:</strong> Сутегі иондары (<span class="highlight">H+</span>, қанның pH реттеу үшін), калий иондары (<span class="highlight">K+</span>), аммиак, сондай-ақ толық сүзіліп үлгермеген кейбір дәрілер мен токсиндер.',
+                'p-s4': '<strong>Нәтиже:</strong> Ағзадан шығарылатын <span class="highlight">екінші (соңғы) зәр</span> түзіледі (тәулігіне шамамен 1.5–2 литр).',
+
+                'examples-title': '3. Мысалдар мен Салыстыру',
+                'ex1-h3': 'Алғашқы және Екінші Зәрді Салыстыру',
+                'ex1-p1': 'Бүйректі таза су шығаратын зауыт деп елестетіңіз.',
+                'ex1-li1': '<strong>Алғашқы зәр:</strong> Бұл бірінші сүзілуден кейінгі <span class="highlight">"шикі өнім"</span>. Ол ірі ақуыздарсыз қан плазмасына дерлік ұқсас. Құрамында көп су, глюкоза, тұздар бар.',
+                'ex1-li2': '<strong>Екінші зәр:</strong> Бұл тазартудан өткен <span class="highlight">"дайын өнім"</span>. Ол өте концентрацияланған, құрамында көп несепнәр мен креатинин, сондай-ақ артық тұздар бар. **Глюкоза онда жоқ** (адам сау болса!).',
+                
+                'ex2-h3': 'Глюкозаның Кері Сіңірілуі Мысалы',
+                'ex2-p1': 'Алғашқы зәрге түскен барлық глюкоза (күніне шамамен 180 г) қанға толығымен кері сіңіріледі. Бұл энергияны қажет ететін белсенді процесс.',
+                'ex2-p2': '<strong>Егер не болса...</strong> Қант диабетімен ауыратын науқастың қанындағы глюкоза концентрациясы өте жоғары болады. Бүйректегі кері сіңіру механизмі оны толығымен өңдей алмауы мүмкін ("бүйрек табалдырығына" жетеді). Нәтижесінде, глюкоза екінші зәрде пайда бола бастайды, бұл аурудың басты белгілерінің бірі болып табылады.',
+
+                'practice-title': '4. Тәжірибелік Тапсырмалар (Өзін-өзі Тексеру)',
+                'practice-p-intro': 'Біліміңізді тексеру үшін сұрақтарға жауап беріңіз. Жауаптарды **бір сөз** немесе **сан** түрінде енгізіңіз.',
+                'task-1-q': '1. Бүйректің құрылымдық-функционалдық бірлігі қалай аталады?',
+                'task-2-q': '2. Шумақта сүзілген судың қанша пайызы қанға кері сіңіріледі (орташа, жуықтаңыз)?',
+                'task-3-q': '3. Қалыпты жағдайда толығымен кері сіңірілуі керек, бірақ диабет кезінде зәрде пайда болуы мүмкін пайдалы зат не?',
+                'task-4-q': '4. Қанның pH реттеу үшін артық H+ иондары қай процесте (сүзілу/кері сіңірілу/секреция) шығарылады?',
+                'task-5-q': '5. Нефронның қай бөлімінде алғашқы зәр түзіледі? (Капсуланың атын атаңыз).',
+                'task-6-q': '6. Төмендегілердің қайсысы алғашқы зәрге **ТҮСПЕУІ** керек: су, несепнәр, ақуыздар, глюкоза?',
+                'task-7-q': '7. Бүйректің ми затында гипертониялық ортаны құруға нефронның қай құрылымы жауап береді? (Ілмекті атаңыз).',
+                'task-8-q': '8. Гипофиз өндіретін, дистальды өзекшелердің суға өткізгіштігін арттыратын, кері сіңірілуді күшейтетін гормон қайсы? (Үш әріптен тұратын аббревиатура).',
+                'task-9-q': '9. Өзекше айналасындағы капилляр желісінен заттардың өзекшеге шығарылуы қай процесте жүреді?',
+                'task-10-q': '10. Тәулігіне орташа есеппен қанша литр екінші (соңғы) зәр түзіледі? (Тек санды енгізіңіз, литрмен).',
+                'check-btn': 'Тексеру',
+                'result-correct': '✅ Дұрыс!',
+                'result-incorrect': '❌ Қате. Қайталап көріңіз. (Күтілетін: ',
+
+                'important-title': '✔ Маңызды Сәттер: Гормоналды Реттеу',
+                'note-1': '<strong>АДГ (Антидиурездік гормон, Вазопрессин):</strong> Гипофиз өндіреді. Дистальды өзекшелердегі <span class="highlight">судың кері сіңірілуін</span> арттырады. АДГ көп болған сайын, зәр көлемі аз және концентрациясы жоғары болады.',
+                'note-2': '<strong>Альдостерон:</strong> Бүйрекүсті безінің гормоны. <span class="highlight">Na+ иондары мен судың кері сіңірілуін</span> күшейтеді, сондай-ақ K+ секрециясын ынталандырады. Артериялық қысымды және қан көлемін реттеуде негізгі рөл атқарады.',
+                'note-3': '<strong>pH Теңгерімі:</strong> Бүйректер, өкпемен қатар, қышқыл-сілтілік теңгерімді басты реттеуші болып табылады. Олар <span class="highlight">H+</span> иондарын (қышқыл) белсенді түрде бөліп шығару немесе <span class="highlight">HCO3-</span> иондарын (бикарбонат) кері сіңіру арқылы қанның pH реттейді.',
+                'note-4': '<strong>Барлық глюкоза — кері:</strong> Қалыпты жағдайда, тіпті жоғары сүзілу деңгейінде (180 л) де, барлық глюкоза кері оралады. Зәрде глюкозаның болмауы — бүйрек денсаулығының және қант деңгейінің қалыпты екендігінің белгісі.',
+
+                'summary-title': '5. Қорытынды: Тазалыққа Үш Қадам',
+                'summary-p1': '<strong>Есте сақтаңыз:</strong> Ағзаның денсаулығы қанды үш кезеңді тазартудан өткізетін нефронның дұрыс жұмысына байланысты: ',
+                'summary-li1': '<span class="highlight">Сүзілу (Фильтр)</span>: Алғашқы зәрдің түзілуі (180 л).',
+                'summary-li2': '<span class="highlight">Кері Сіңірілу (Қайтару)</span>: Судың, глюкозаның және тұздардың 99%-ын қайтару.',
+                'summary-li3': '<span class="highlight">Секреция (Шығару)</span>: Зәрге H+, дәрі-дәрмектер мен токсиндерді белсенді қосу.',
+                'summary-p2': 'Бұл кезеңдерді дұрыс түсіну шығару жүйесі мен гомеостазды оқып үйрену үшін өте маңызды.',
+                'pdf-btn': '&#128424; PDF Жүктеу (Нұсқаулықты Басып Шығару)',
+                'footer-text': 'Биология бойынша интерактивті оқу нұсқаулығы, 10 сынып | Тақырыбы: Абсорбция және Зәрдің Түзілуі.',
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Обновление кнопок
+            document.getElementById('lang-kk').classList.remove('active');
+            document.getElementById('lang-ru').classList.remove('active');
+            document.getElementById(`lang-${lang}`).classList.add('active');
+
+            // Обновление всех элементов с data-key
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    // Используем innerHTML для поддержки тегов форматирования внутри перевода
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Обновление заголовка страницы
+            document.title = translations[lang]['title'];
+
+            // Обновление плейсхолдеров
+            document.querySelectorAll('#practice .task-input').forEach(input => {
+                if (input.type === 'text') {
+                    input.placeholder = lang === 'ru' ? 'Введите ответ' : 'Жауабын енгізіңіз';
+                } else if (input.type === 'number') {
+                    input.placeholder = lang === 'ru' ? 'Введите число' : 'Санды енгізіңіз';
+                }
+            });
+        }
+
+        // ========================================================================
+        // 2. Система Проверки Ответов
+        // ========================================================================
+        
+        // Вспомогательная функция для стандартизации текстовых ответов
+        function standardizeText(text) {
+            return text.toLowerCase().trim().replace(/ё/g, 'е');
+        }
+
+        // Проверка для текстовых ответов
+        function checkTextAnswer(taskId, correctAnswer) {
+            const inputElement = document.getElementById(`task-${taskId}-input`);
+            const resultElement = document.getElementById(`task-${taskId}-result`);
+            
+            const userAnswer = standardizeText(inputElement.value);
+            const expectedAnswer = standardizeText(correctAnswer);
+
+            const isCorrect = userAnswer === expectedAnswer;
+            showResult(resultElement, isCorrect, expectedAnswer);
+        }
+
+        // Проверка для числовых ответов
+        function checkNumberAnswer(taskId, correctAnswer) {
+            const inputElement = document.getElementById(`task-${taskId}-input`);
+            const resultElement = document.getElementById(`task-${taskId}-result`);
+            
+            const userAnswer = parseFloat(inputElement.value.trim());
+
+            // В Казахском языке запятая может использоваться как разделитель, поэтому проверяем это
+            const isCorrect = (userAnswer === correctAnswer) || 
+                              (currentLang === 'kk' && parseFloat(inputElement.value.replace(',', '.')) === correctAnswer);
+
+            showResult(resultElement, isCorrect, correctAnswer);
+        }
+
+        // Функция отображения результата
+        function showResult(resultElement, isCorrect, expectedAnswer) {
+            if (isCorrect) {
+                resultElement.innerHTML = translations[currentLang]['result-correct'];
+                resultElement.className = 'task-result result-correct';
+            } else {
+                let incorrectMessage = translations[currentLang]['result-incorrect'];
+                // Для числовых ответов показываем ожидаемое значение
+                if (typeof expectedAnswer === 'number') {
+                    incorrectMessage += expectedAnswer.toString().replace('.', ',');
+                } else {
+                    // Для текстовых ответов не показываем ожидаемое значение
+                    incorrectMessage = incorrectMessage.replace(' (Ожидается: ', '');
+                    incorrectMessage = incorrectMessage.replace(' (Күтілетін: ', '');
+                }
+                
+                resultElement.innerHTML = incorrectMessage;
+                resultElement.className = 'task-result result-incorrect';
+            }
+        }
+
+
+        // Вызываем функцию для установки языка по умолчанию (Русский) при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('ru');
+        });
+    </script>
+</body>
+</html>
